@@ -8,6 +8,7 @@ describe("Log Service", () => {
       {
         message: "Test log",
         severity: "info",
+        source:"Login Service",
         timestamp: new Date().toISOString(),
       },
     ];
@@ -19,8 +20,9 @@ describe("Log Service", () => {
   });
 
   it("should fetch logs based on severity", async () => {
-    const logs = await fetchLogs({severity: "info"});
+    const result = await fetchLogs({severity: "info"});
 
-    expect(Array.isArray(logs)).toBe(true);
+    expect(Array.isArray(result.logs)).toBe(true);
+    expect(result.total).toBeGreaterThanOrEqual(0);
   });
 });

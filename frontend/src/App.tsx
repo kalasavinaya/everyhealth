@@ -7,7 +7,12 @@ function App() {
   const [activeView, setActiveView] = useState<"upload" | "logs">("logs");
   const [refresh, setRefresh] = useState(false);
 
-  const triggerRefresh = () => setRefresh(prev => !prev);
+  //const triggerRefresh = () => setRefresh(prev => !prev);
+    const triggerRefresh = () => {
+  //alert("Logs uploaded successfully!");
+  setRefresh(prev => !prev);
+  setActiveView("logs");
+};
 
   return (
      <div className="app-root">
